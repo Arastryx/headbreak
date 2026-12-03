@@ -15,10 +15,6 @@ export function IntervalSelector({ value, onChange }: IntervalSelectorProps) {
 
   const [intervalType, setIntervalType] = useState<IntervalType | undefined>(getIntervalType(value))
 
-  useEffect(() => {
-    setIntervalType(getIntervalType(value))
-  }, [value])
-
   const toPolicyType = (type?: IntervalType): Headbreak.PolicyType | undefined =>
     type === undefined ? undefined : type === 'interval' ? 'interval' : 'cron'
 

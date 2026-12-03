@@ -3,10 +3,11 @@ import {
   IntervalField,
   DayOfWeekField,
   DayOfMonthField,
-  DayOfYearField
+  DayOfYearField,
+  CustomCronField
 } from './TimingFields'
 
-export type IntervalType = 'interval' | 'dayOfWeek' | 'dayOfMonth' | 'dayOfYear'
+export type IntervalType = 'interval' | 'dayOfWeek' | 'dayOfMonth' | 'dayOfYear' | 'customCron'
 
 export interface IntervalOption {
   type: IntervalType
@@ -34,6 +35,12 @@ export const intervalOptions: IntervalOption[] = [
     label: 'Day of Year',
     FieldComponent: DayOfYearField,
     defaultValue: '0 0 1 1 *'
+  },
+  {
+    type: 'customCron',
+    label: 'Custom Cron',
+    FieldComponent: CustomCronField,
+    defaultValue: '0 0 1 * *'
   }
 ]
 

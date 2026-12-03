@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import { toString } from 'cronstrue'
+import { isValidCron } from 'cron-validator'
 
 const weekdays = {
   0: 'Sunday',
@@ -58,9 +59,17 @@ function intervalOrCronToString(interval: string) {
     return `Every ${dayjs().date(Number(date)).month(Number(month)).format('MMMM Do')}`
   }
 
-  try {
-    return toString(interval)
-  } catch {
-    return 'Unknown Cron'
+  return describeCron(interval)
+}
+
+export function describeCron(interval: string) {
+  if (isValidCron(interval)) {
+    try {
+      return toString(interval)
+    } catch {
+      return 'Cron is valid but could not be parsed'
+    }
   }
+
+  return 'Unknown'
 }
