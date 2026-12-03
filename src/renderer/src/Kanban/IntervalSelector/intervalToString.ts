@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+import { toString } from 'cronstrue'
 
 const weekdays = {
   0: 'Sunday',
@@ -29,7 +30,7 @@ function withOrdinalSuffix(i: number) {
 }
 
 export function intervalToString(interval: string, upperCase: boolean = true) {
-  const result = toString(interval)
+  const result = intervalOrCronToString(interval)
 
   if (!upperCase) {
     return result[0].toLowerCase() + result.slice(1)
@@ -38,18 +39,28 @@ export function intervalToString(interval: string, upperCase: boolean = true) {
   return result
 }
 
-function toString(interval: string) {
+function intervalOrCronToString(interval: string) {
   if (!interval.includes('*')) {
     return `After ${interval} day${interval != '1' ? 's' : ''}`
   }
 
   const [, , date, month, weekday] = interval.split(' ')
 
-  if (weekday != '*') {
+  if (/^0 0 \* \* \d$/.test(interval)) {
     return `Every ${weekdays[weekday]}`
   }
 
-  return month == '*'
-    ? `Every ${withOrdinalSuffix(Number(date))} of the month`
-    : `Every ${dayjs().date(Number(date)).month(Number(month)).format('MMMM Do')}`
+  if (/^0 0 [0-9]+ \* \*$/.test(interval)) {
+    return `Every ${withOrdinalSuffix(Number(date))} of the month`
+  }
+
+  if (/^0 0 [0-9]+ [0-9]+ \*$/.test(interval)) {
+    return `Every ${dayjs().date(Number(date)).month(Number(month)).format('MMMM Do')}`
+  }
+
+  try {
+    return toString(interval)
+  } catch {
+    return 'Unknown Cron'
+  }
 }

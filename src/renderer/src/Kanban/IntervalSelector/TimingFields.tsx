@@ -76,7 +76,9 @@ export function DayOfYearField({ value, onChange }: TimingFieldProps) {
   const day = Number(split[2])
   const month = Number(split[3])
 
-  const dateValue = dayjs().set('date', day).set('month', month)
+  const dateValue = dayjs()
+    .set('date', day)
+    .set('month', month - 1)
 
   return (
     <Stack direction={'row'} spacing={1} sx={{ alignItems: 'center', mt: 2 }}>
@@ -84,7 +86,11 @@ export function DayOfYearField({ value, onChange }: TimingFieldProps) {
       <DatePicker
         format="MMMM Do"
         value={dateValue}
-        onChange={(d) => onChange(`0 0 ${d?.date()} ${d?.month()} *`)}
+        onChange={(d) => {
+          if (d != null) {
+            onChange(`0 0 ${d.date()} ${d.month() + 1} *`)
+          }
+        }}
         slotProps={{ textField: { variant: 'standard' } }}
         sx={{ width: 170 }}
       />

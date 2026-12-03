@@ -33,7 +33,7 @@ export const intervalOptions: IntervalOption[] = [
     type: 'dayOfYear',
     label: 'Day of Year',
     FieldComponent: DayOfYearField,
-    defaultValue: '0 0 1 0 *'
+    defaultValue: '0 0 1 1 *'
   }
 ]
 
