@@ -2,6 +2,8 @@ import { Stack, Typography, TextField, MenuItem, Box } from '@mui/material'
 import { DatePicker } from '@mui/x-date-pickers'
 import NumberField from '@renderer/Common/Components/NumberField'
 import dayjs from 'dayjs'
+import { useMemo } from 'react'
+import { describeCron } from './intervalToString'
 
 export interface TimingFieldProps {
   value: string
@@ -76,7 +78,9 @@ export function DayOfYearField({ value, onChange }: TimingFieldProps) {
   const day = Number(split[2])
   const month = Number(split[3])
 
-  const dateValue = dayjs().set('date', day).set('month', month)
+  const dateValue = dayjs()
+    .set('date', day)
+    .set('month', month - 1)
 
   return (
     <Stack direction={'row'} spacing={1} sx={{ alignItems: 'center', mt: 2 }}>
@@ -84,9 +88,27 @@ export function DayOfYearField({ value, onChange }: TimingFieldProps) {
       <DatePicker
         format="MMMM Do"
         value={dateValue}
-        onChange={(d) => onChange(`0 0 ${d?.date()} ${d?.month()} *`)}
+        onChange={(d) => {
+          if (d != null) {
+            onChange(`0 0 ${d.date()} ${d.month() + 1} *`)
+          }
+        }}
         slotProps={{ textField: { variant: 'standard' } }}
         sx={{ width: 170 }}
+      />
+    </Stack>
+  )
+}
+
+export function CustomCronField({ value, onChange }: TimingFieldProps) {
+  return (
+    <Stack direction={'row'} spacing={1} sx={{ alignItems: 'center' }}>
+      <TextField
+        label="Custom Cron"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        fullWidth
+        size="small"
       />
     </Stack>
   )

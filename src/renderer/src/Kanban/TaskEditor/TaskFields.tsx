@@ -116,7 +116,7 @@ export function TaskFields({
           highlightErrors={highlightErrors}
         />
         <Collapse in={columnId === mover?.sourceColumn && mover.policyType === 'interval'}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mt: 1.5 }}>
             <DatePicker
               label="Last Moved Override"
               value={lastMovedOverride}
