@@ -12,7 +12,7 @@ export interface EmphasizeProps {
   children?: React.ReactNode
 }
 
-export function Emphasize({ color = 'primary', show, children, sx }: EmphasizeProps) {
+export function Emphasize({ color, show, children, sx }: EmphasizeProps) {
   return (
     <Box
       sx={[

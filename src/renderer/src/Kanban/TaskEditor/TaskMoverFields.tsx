@@ -66,6 +66,7 @@ export function TaskMoverFields({
           <Emphasize color="error" show={highlightErrors && (!mover?.policy || !mover.policyType)}>
             <IntervalSelector
               value={mover?.policy}
+              highlightErrors={highlightErrors}
               onChange={(v, type) => onChange({ ...mover, policy: v, policyType: type })}
             />
           </Emphasize>
