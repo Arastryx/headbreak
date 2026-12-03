@@ -1,3 +1,4 @@
+import { isValidCron } from 'cron-validator'
 import {
   TimingFieldProps,
   IntervalField,
@@ -53,11 +54,19 @@ export function getIntervalType(value?: string): IntervalType | undefined {
     return 'interval'
   }
 
-  const split = value.split(' ')
-
-  if (split[4] != '*') {
+  if (/^0 0 \* \* \d$/.test(value)) {
     return 'dayOfWeek'
   }
 
-  return split[3] != '*' ? 'dayOfYear' : 'dayOfMonth'
+  if (/^0 0 [0-9]+ \* \*$/.test(value)) {
+    return 'dayOfMonth'
+  }
+
+  if (/^0 0 [0-9]+ [0-9]+ \*$/.test(value)) {
+    return 'dayOfYear'
+  }
+
+  if (isValidCron(value)) {
+    return 'customCron'
+  }
 }
