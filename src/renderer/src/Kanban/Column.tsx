@@ -38,7 +38,7 @@ export function Column({ column, filters }: ColumnProps) {
   return (
     <Stack
       sx={{
-        width: column.size === 'medium' ? 400 : 280,
+        width: column.size === 'medium' ? 400 : 286,
         flexShrink: 0
       }}
     >
