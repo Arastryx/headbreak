@@ -65,7 +65,7 @@ export function TaskCardContent({ task, isDragging, size }: TaskCardContentProps
         >
           <FadeOutText
             variant={size === 'medium' ? 'body1' : 'body2'}
-            active={(task.description.length ?? 0) > (size === 'medium' ? 164 : 80)}
+            active={(task.description.length ?? 0) > (size === 'medium' ? 164 : 40)}
             sx={[
               {
                 whiteSpace: 'pre-wrap',
