@@ -16,9 +16,12 @@ export interface TaskCardProps {
   task: Headbreak.Task
   index: number
   columnId: string
+  size?: 'medium' | 'small'
 }
 
-export function TaskCard({ task, index, columnId }: TaskCardProps) {
+const SMALL_PADDING = 1.5
+
+export function TaskCard({ task, index, columnId, size = 'medium' }: TaskCardProps) {
   const { ref, isDragging } = useSortable({
     id: task.id,
     index,
@@ -62,23 +65,41 @@ export function TaskCard({ task, index, columnId }: TaskCardProps) {
             <CardHeader
               title={
                 <Stack direction={'row'} spacing={0.5} sx={{ alignItems: 'center' }}>
-                  <Typography variant="h5">
-                    <TaskNumber number={task.number} /> {task.title}
+                  <Typography
+                    variant="h5"
+                    sx={[size === 'small' && { fontWeight: 400, fontSize: 16 }]}
+                  >
+                    <TaskNumber
+                      number={task.number}
+                      sx={[size == 'small' && { fontSize: 10, mr: 0 }]}
+                    />{' '}
+                    {task.title}
                   </Typography>{' '}
                   <MovementWarning task={task} />
                 </Stack>
               }
-              sx={{ pb: task.description ? 1 : undefined }}
+              sx={[
+                { pb: task.description ? 1 : undefined },
+                size === 'small' && { p: SMALL_PADDING }
+              ]}
             />
             {task.description && (
               <CardContent
-                sx={{
-                  pt: 0
-                }}
+                sx={[
+                  {
+                    pt: 0
+                  },
+                  size === 'small' && { pb: SMALL_PADDING, px: SMALL_PADDING }
+                ]}
               >
                 <FadeOutText
-                  active={(task.description.length ?? 0) > 164}
-                  sx={{ whiteSpace: 'pre-wrap', maxHeight: 90, overflow: 'hidden' }}
+                  variant={size === 'medium' ? 'body1' : 'body2'}
+                  active={(task.description.length ?? 0) > (size === 'medium' ? 164 : 80)}
+                  sx={{
+                    whiteSpace: 'pre-wrap',
+                    maxHeight: size === 'medium' ? 90 : 30,
+                    overflow: 'hidden'
+                  }}
                 >
                   {task.description}
                 </FadeOutText>
@@ -86,13 +107,16 @@ export function TaskCard({ task, index, columnId }: TaskCardProps) {
             )}
             {task.tags.length > 0 && (
               <CardContent
-                sx={{
-                  pt: 0
-                }}
+                sx={[
+                  {
+                    pt: 0
+                  },
+                  size === 'small' && { pb: SMALL_PADDING, px: SMALL_PADDING }
+                ]}
               >
                 <Stack direction={'row'} spacing={1}>
                   {task.tags.map((t) => (
-                    <TagChip key={t} tag={t} size="small" />
+                    <TagChip key={t} tag={t} size="small" collapsed={size == 'small'} />
                   ))}
                 </Stack>
               </CardContent>
