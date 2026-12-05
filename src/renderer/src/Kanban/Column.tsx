@@ -38,7 +38,7 @@ export function Column({ column, filters }: ColumnProps) {
   return (
     <Stack
       sx={{
-        width: 400,
+        width: column.size === 'medium' ? 400 : 286,
         flexShrink: 0
       }}
     >
@@ -64,7 +64,7 @@ export function Column({ column, filters }: ColumnProps) {
               fitsFilters(t, filters)
           )
           .map((t, index) => (
-            <TaskCard key={t.id} task={t} columnId={column.id} index={index} />
+            <TaskCard key={t.id} task={t} columnId={column.id} index={index} size={column.size} />
           ))}
         <Button sx={{ width: '100%' }} onClick={() => setShowCreate(true)}>
           <Micon icon="add" />

@@ -35,6 +35,7 @@ declare global {
       icon?: MaterialIcon
       color?: string
       hideDelay?: number
+      size: 'medium' | 'small'
       tasks: Task[]
     }
 
@@ -146,6 +147,7 @@ declare global {
         icon?: string
         color?: string
         hideDelay?: number
+        size: 'medium' | 'small'
         tasks: Task[]
       }
 

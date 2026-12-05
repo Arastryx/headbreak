@@ -1,24 +1,12 @@
 import { useSortable } from '@dnd-kit/react/sortable'
-import {
-  Stack,
-  Icon,
-  TextField,
-  Box,
-  IconButton,
-  Typography,
-  Collapse,
-  FormControl,
-  FormControlLabel,
-  Checkbox,
-  Tooltip
-} from '@mui/material'
+import { Stack, TextField, Box, IconButton, Collapse } from '@mui/material'
 import { ColorPicker } from '@renderer/Common/Components/ColorPicker'
 import { IconSelector } from '@renderer/Common/Components/IconSelector'
 import { useKanban } from '@renderer/KanbanProvider/KanbanProvider'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { DeleteColumnDialog } from './DeleteColumnDialog'
 import { Micon } from '@renderer/Common/Components/Micon'
-import NumberField from '@renderer/Common/Components/NumberField'
+import { ColumnOptions } from './ColumnOptions'
 
 export interface ColumnEditorProps {
   column: Headbreak.Column
@@ -36,12 +24,6 @@ export function ColumnEditor({ column, index }: ColumnEditorProps) {
   })
 
   const [showDetails, setShowDetails] = useState(false)
-  const [enableHiding, setEnableHiding] = useState(column.hideDelay != null && column.hideDelay > 0)
-
-  const toggleHiding = (hidingWillBeEnabled: boolean) => {
-    editColumn(column.id, { hideDelay: hidingWillBeEnabled ? 30 : undefined })
-    setEnableHiding(hidingWillBeEnabled)
-  }
 
   return (
     <Stack
@@ -107,33 +89,7 @@ export function ColumnEditor({ column, index }: ColumnEditorProps) {
           />
         </Stack>
         <Collapse in={showDetails}>
-          <Stack direction="row" spacing={2} sx={{ py: 1 }}>
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={enableHiding}
-                  onChange={(e) => toggleHiding(e.currentTarget.checked)}
-                />
-              }
-              label={
-                <Stack direction={'row'} spacing={0.5}>
-                  <Typography>Hide stale tasks</Typography>
-                  <Tooltip title="Hides tasks that have been in this column for a certain amount of days">
-                    <Micon icon="info" fontSize="small" sx={{ opacity: 0.9 }} />
-                  </Tooltip>
-                </Stack>
-              }
-            />
-            <Collapse in={enableHiding} orientation="horizontal">
-              <NumberField
-                label="Days until hidden"
-                value={column.hideDelay}
-                size="small"
-                width={155}
-                onValueChange={(value) => editColumn(column.id, { hideDelay: value ?? undefined })}
-              />
-            </Collapse>
-          </Stack>
+          <ColumnOptions column={column} />
         </Collapse>
       </Box>
     </Stack>

@@ -12,6 +12,7 @@ export const ColumnSchema = defineEntity({
     color: p.string().length(16).nullable(),
     order: p.integer(),
     hideDelay: p.integer().nullable(),
+    size: p.enum(['medium', 'small']).default('medium'),
 
     tasks: () => p.oneToMany(TaskSchema).mappedBy('column')
   }

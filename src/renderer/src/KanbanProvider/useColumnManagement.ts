@@ -22,6 +22,7 @@ export function useColumnManagement(modify: KanbanModifier) {
   const createColumn = useCallback(() => {
     const column: Headbreak.Column = {
       id: v4(),
+      size: 'medium',
       tasks: [],
       createdAt: dayjs().toISOString(),
       updatedAt: dayjs().toISOString()

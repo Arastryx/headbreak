@@ -44,6 +44,7 @@ export interface ColumnPayload extends Syncable {
   icon?: string
   color?: string
   hideDelay?: number
+  size: 'medium' | 'small'
   tasks: TaskPayload[]
 }
 
@@ -95,6 +96,7 @@ export namespace KanbanManager {
     column.color = payload.color
     column.hideDelay = payload.hideDelay
     column.order = index
+    column.size = payload.size
 
     await Promise.all(
       payload.tasks.map((t, index) => createUpdateDeleteTask(t, index, column, unit))
