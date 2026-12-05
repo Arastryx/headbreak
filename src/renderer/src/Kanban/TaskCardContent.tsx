@@ -41,7 +41,7 @@ export function TaskCardContent({ task, isDragging, size }: TaskCardContentProps
       <CardHeader
         title={
           <Stack direction={'row'} spacing={0.5} sx={{ alignItems: 'center' }}>
-            <Typography variant="h5" sx={[size === 'small' && { fontWeight: 400, fontSize: 14 }]}>
+            <Typography variant="h5" sx={[size === 'small' && { fontWeight: 400, fontSize: 16 }]}>
               <TaskNumber number={task.number} sx={[size == 'small' && { fontSize: 10, mr: 0 }]} />{' '}
               {task.title}
             </Typography>{' '}
@@ -69,10 +69,10 @@ export function TaskCardContent({ task, isDragging, size }: TaskCardContentProps
             sx={[
               {
                 whiteSpace: 'pre-wrap',
-                maxHeight: size === 'medium' ? 90 : 25,
+                maxHeight: size === 'medium' ? 90 : 40,
                 overflow: 'hidden'
               },
-              size === 'small' && { fontSize: 10, color: '#6a6a6a' }
+              size === 'small' && { color: '#6a6a6a' }
             ]}
           >
             {task.description}
