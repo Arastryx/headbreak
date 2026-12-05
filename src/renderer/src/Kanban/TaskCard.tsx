@@ -6,7 +6,6 @@ import { ContextMenu } from '../Common/Components/ContextMenu'
 import { FadeOutText } from '../Common/Components/FadeOutText'
 import { TagChip } from '@renderer/Common/Components/TagChip'
 import { MovementWarning } from './MovementWarning'
-import { UnstyledLink } from '@renderer/Common/Components/UnstyledLink'
 import { TaskNumber } from './TaskNumber'
 import { useNavigate } from 'react-router'
 
@@ -19,6 +18,7 @@ export interface TaskCardProps {
   size?: 'medium' | 'small'
 }
 
+const SMALL_SPACING = 0.75
 const SMALL_PADDING = 1.5
 
 export function TaskCard({ task, index, columnId, size = 'medium' }: TaskCardProps) {
@@ -35,6 +35,14 @@ export function TaskCard({ task, index, columnId, size = 'medium' }: TaskCardPro
   const createdThisYear = dayjs(task.createdAt).year() === dayjs().year()
 
   const navigate = useNavigate()
+
+  const getSectionPadding = (hasNext: boolean) => {
+    if (size === 'medium') {
+      return {}
+    }
+
+    return { pb: hasNext ? 0.75 : 1.5, px: 1.5 }
+  }
 
   return (
     <Box ref={ref} sx={[isDragging && { pointerEvents: 'none' }]}>
@@ -80,7 +88,8 @@ export function TaskCard({ task, index, columnId, size = 'medium' }: TaskCardPro
               }
               sx={[
                 { pb: task.description ? 1 : undefined },
-                size === 'small' && { p: SMALL_PADDING }
+                size === 'small' && { pt: 1.5 },
+                getSectionPadding(task.description != null || task.tags.length > 0)
               ]}
             />
             {task.description && (
@@ -89,7 +98,7 @@ export function TaskCard({ task, index, columnId, size = 'medium' }: TaskCardPro
                   {
                     pt: 0
                   },
-                  size === 'small' && { pb: SMALL_PADDING, px: SMALL_PADDING }
+                  getSectionPadding(task.tags.length > 0)
                 ]}
               >
                 <FadeOutText
@@ -111,7 +120,7 @@ export function TaskCard({ task, index, columnId, size = 'medium' }: TaskCardPro
                   {
                     pt: 0
                   },
-                  size === 'small' && { pb: SMALL_PADDING, px: SMALL_PADDING }
+                  getSectionPadding(false)
                 ]}
               >
                 <Stack direction={'row'} spacing={1}>
