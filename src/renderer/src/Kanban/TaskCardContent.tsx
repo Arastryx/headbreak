@@ -41,7 +41,7 @@ export function TaskCardContent({ task, isDragging, size }: TaskCardContentProps
       <CardHeader
         title={
           <Stack direction={'row'} spacing={0.5} sx={{ alignItems: 'center' }}>
-            <Typography variant="h5" sx={[size === 'small' && { fontWeight: 400, fontSize: 16 }]}>
+            <Typography variant="h5" sx={[size === 'small' && { fontWeight: 400, fontSize: 14 }]}>
               <TaskNumber number={task.number} sx={[size == 'small' && { fontSize: 10, mr: 0 }]} />{' '}
               {task.title}
             </Typography>{' '}
@@ -66,11 +66,14 @@ export function TaskCardContent({ task, isDragging, size }: TaskCardContentProps
           <FadeOutText
             variant={size === 'medium' ? 'body1' : 'body2'}
             active={(task.description.length ?? 0) > (size === 'medium' ? 164 : 80)}
-            sx={{
-              whiteSpace: 'pre-wrap',
-              maxHeight: size === 'medium' ? 90 : 30,
-              overflow: 'hidden'
-            }}
+            sx={[
+              {
+                whiteSpace: 'pre-wrap',
+                maxHeight: size === 'medium' ? 90 : 25,
+                overflow: 'hidden'
+              },
+              size === 'small' && { fontSize: 10, color: '#6a6a6a' }
+            ]}
           >
             {task.description}
           </FadeOutText>
