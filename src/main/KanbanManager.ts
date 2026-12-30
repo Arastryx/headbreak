@@ -60,10 +60,17 @@ export interface AttachmentPayload extends Syncable {
   title?: string
 }
 
+async function sleep(delay: number) {
+  return new Promise((resolve) => setTimeout(resolve, delay))
+}
+
 export namespace KanbanManager {
   let counter: number = -1
 
   export async function sync(columns: ColumnPayload[], tags: TagPayload[]) {
+    console.log('SYNC STARTED')
+    await sleep(250)
+
     const unit = unitOfWork()
 
     counter = (await getMaxTaskNumber(unit)) + 1
