@@ -13,6 +13,8 @@ export type TagPayload = Omit<Headbreak.Tag, 'id' | 'markForDeletion'>
 
 export type KanbanModifier = (modify: (kanban: Headbreak.Kanban) => void) => void
 
+const SYNC_DELAY = 1000
+
 /** @package */
 export function useKanbanManagement() {
   const {
@@ -68,13 +70,18 @@ export function useKanbanManagement() {
     () => {
       if (dirtyRef.current && !isSyncing && kanban && tags) {
         ;(async () => {
-          await sync(kanban, tags)
           dirtyRef.current = false
-          reload()
+          await sync(kanban, tags)
+
+          //Changes might have been made while the payload was syncing. If so, we skip
+          // reloading so that those changes are preserved and the sync can trigger again
+          if (!dirtyRef.current) {
+            reload()
+          }
         })()
       }
     },
-    1000,
+    SYNC_DELAY,
     [kanban, tags, isSyncing, sync]
   )
 
