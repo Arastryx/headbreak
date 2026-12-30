@@ -76,6 +76,9 @@ export function useKanbanManagement() {
           //Changes might have been made while the payload was syncing. If so, we skip
           // reloading so that those changes are preserved and the sync can trigger again
           if (!dirtyRef.current) {
+            //Unfortunately, changes that are made while the payload is reloading on the
+            // other hand still get overwritten. Not much I can do there besides disabling
+            // every single input while this happens (which seems overkill)
             reload()
           }
         })()
