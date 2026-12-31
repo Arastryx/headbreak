@@ -1,5 +1,5 @@
 import { Box, Button, Stack } from '@mui/material'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useKanban } from '../../KanbanProvider/KanbanProvider'
 import { Micon } from '../../Common/Components/Micon'
 import dayjs, { Dayjs } from 'dayjs'
@@ -37,9 +37,16 @@ export interface TaskEditorProps {
   task?: Headbreak.Task
   onSubmit?: () => void
   onClose?: () => void
+  onUse?: (hasValues: boolean) => void
 }
 
-export function TaskEditor({ columnId, onSubmit, onClose, task: editableTask }: TaskEditorProps) {
+export function TaskEditor({
+  columnId,
+  onSubmit,
+  onClose,
+  task: editableTask,
+  onUse
+}: TaskEditorProps) {
   const [task, setTask] = useImmer<DeepPartial<BasicTaskPayload>>(
     editableTask ?? {
       tags: [],
@@ -51,10 +58,21 @@ export function TaskEditor({ columnId, onSubmit, onClose, task: editableTask }: 
   //Last moved override is stored separately because I have learned my lesson about storing date picker
   // values as strings (it gets messy)
   const [lastMovedOverride, setLastMovedOverride] = useState<Dayjs | null>(null)
+  const [showErrorHighlighting, setShowErrorHighlighting] = useState(false)
 
   const { createTask, editTask } = useKanban()
 
-  const [showErrorHighlighting, setShowErrorHighlighting] = useState(false)
+  //I could check more values than this, but this should cover the 80/20
+  const hasValuesRef = useRef(editableTask?.title != null || editableTask?.description != null)
+
+  useEffect(() => {
+    const hasValues = task.title != null || task.description != null
+
+    if (hasValues != hasValuesRef.current) {
+      onUse?.(hasValues)
+      hasValuesRef.current = hasValues
+    }
+  }, [task])
 
   const submit = () => {
     if (!isPopulated(task)) {
@@ -81,6 +99,7 @@ export function TaskEditor({ columnId, onSubmit, onClose, task: editableTask }: 
     }
 
     onSubmit?.()
+    onUse?.(false)
     onClose?.()
   }
 
