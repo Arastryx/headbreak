@@ -11,6 +11,10 @@ import { BasicAttachmentPayload } from '@renderer/KanbanProvider/useAttachmentMa
 import { v4 } from 'uuid'
 import { isValidCron } from 'cron-validator'
 
+function nullOrEmpty(phrase?: string) {
+  return phrase == null || phrase == ''
+}
+
 function isPopulated(payload: DeepPartial<BasicTaskPayload>): payload is BasicTaskPayload {
   const populated = (s?: string) => s != null && s != ''
 
@@ -63,10 +67,12 @@ export function TaskEditor({
   const { createTask, editTask } = useKanban()
 
   //I could check more values than this, but this should cover the 80/20
-  const hasValuesRef = useRef(editableTask?.title != null || editableTask?.description != null)
+  const hasValuesRef = useRef(
+    !nullOrEmpty(editableTask?.title) || !nullOrEmpty(editableTask?.description)
+  )
 
   useEffect(() => {
-    const hasValues = task.title != null || task.description != null
+    const hasValues = !nullOrEmpty(task.title) || !nullOrEmpty(task.description)
 
     if (hasValues != hasValuesRef.current) {
       onUse?.(hasValues)
