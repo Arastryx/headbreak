@@ -7,33 +7,11 @@ import { useImmer } from 'use-immer'
 import { DeepPartial } from '@renderer/Common/Types/deepPartial'
 import { BasicTaskPayload } from '@renderer/KanbanProvider/useTaskManagement'
 import { TaskFields } from './TaskFields'
-import { BasicAttachmentPayload } from '@renderer/KanbanProvider/useAttachmentManagement'
 import { v4 } from 'uuid'
-import { isValidCron } from 'cron-validator'
+import { isPopulated } from './isPopulated'
 
 function nullOrEmpty(phrase?: string) {
   return phrase == null || phrase == ''
-}
-
-function isPopulated(payload: DeepPartial<BasicTaskPayload>): payload is BasicTaskPayload {
-  const populated = (s?: string) => s != null && s != ''
-
-  if (payload.mover) {
-    if (!(
-      populated(payload.mover.destinationColumn) &&
-      populated(payload.mover.sourceColumn) &&
-      populated(payload.mover.policy) &&
-      populated(payload.mover.policyType)
-    )) {
-      return false
-    }
-
-    if (payload.mover.policyType === 'cron' && !isValidCron(payload.mover.policy ?? '')) {
-      return false
-    }
-  }
-
-  return populated(payload.title)
 }
 
 export interface TaskEditorProps {
