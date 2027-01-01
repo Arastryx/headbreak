@@ -1,9 +1,9 @@
 import { Column, COLUMN_TYPE } from './Column'
-import { Dialog, DialogContent, Stack } from '@mui/material'
+import { Box, Dialog, DialogContent, Stack, Typography } from '@mui/material'
 import { DragDropProvider } from '@dnd-kit/react'
 import { useKanban } from '../KanbanProvider/KanbanProvider'
 import { TaskFilters } from './filterTasks'
-import { TaskDetails } from './TaskDetails'
+import { EmptyPlaceholder } from './EmptyPlaceholder'
 
 interface Column {
   id: number
@@ -35,13 +35,16 @@ export function Kanban({ filters }: KanbanProps) {
         }
       }}
     >
-      <Stack direction={'row'} spacing={2} sx={{ height: '100%' }}>
-        {kanban
-          ?.filter((c) => !c.markForDeletion)
-          .map((c) => (
-            <Column key={c.id} column={c} filters={filters} />
-          ))}
-      </Stack>
+      {kanban?.length != 0 && (
+        <Stack direction={'row'} spacing={2} sx={{ height: '100%' }}>
+          {kanban
+            ?.filter((c) => !c.markForDeletion)
+            .map((c) => (
+              <Column key={c.id} column={c} filters={filters} />
+            ))}
+        </Stack>
+      )}
+      {(kanban?.length ?? 0) == 0 && <EmptyPlaceholder />}
     </DragDropProvider>
   )
 }

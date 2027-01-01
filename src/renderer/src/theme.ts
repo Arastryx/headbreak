@@ -14,7 +14,7 @@ export const theme = createTheme({
       paper: paper
     },
     text: {
-      secondary: '#999'
+      secondary: '#777'
     },
     error: {
       main: error
@@ -22,6 +22,10 @@ export const theme = createTheme({
   },
   typography: {
     fontFamily: 'Geist Variable',
+    h4: {
+      fontSize: 24,
+      fontFamily: 'Open Sans Variable'
+    },
     h5: {
       fontSize: 19,
       fontFamily: 'Open Sans Variable'
@@ -37,9 +41,14 @@ export const theme = createTheme({
     body2: {
       fontSize: 11.5
     },
+    subtitle1: {
+      fontSize: 13,
+      fontWeight: '300',
+      color: '#777'
+    },
     caption: {
       fontSize: 10,
-      color: '#999'
+      color: '#777'
     }
   },
   components: {
