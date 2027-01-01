@@ -1,6 +1,5 @@
-import { Button, Dialog, DialogContent, DialogTitle, Stack } from '@mui/material'
+import { Button, Stack } from '@mui/material'
 import { useState } from 'react'
-import { TaskEditor } from './TaskEditor'
 import { TASK_TYPE, TaskCard } from './TaskCard'
 import { useDroppable } from '@dnd-kit/react'
 import { CollisionPriority } from '@dnd-kit/abstract'
@@ -8,6 +7,7 @@ import { Micon } from '../Common/Components/Micon'
 import dayjs from 'dayjs'
 import { fitsFilters, TaskFilters } from './filterTasks'
 import { ColumnHeader } from './ColumnHeader'
+import { CreateTaskModal } from './CreateTaskModal'
 
 function isStale(lastMoved: string, hideDelay?: number) {
   if (!hideDelay) {
@@ -70,12 +70,11 @@ export function Column({ column, filters }: ColumnProps) {
           <Micon icon="add" />
         </Button>
       </Stack>
-      <Dialog open={showCreate} onClose={() => setShowCreate(false)} maxWidth="sm" fullWidth>
-        <DialogTitle>Create Task</DialogTitle>
-        <DialogContent>
-          <TaskEditor onClose={() => setShowCreate(false)} columnId={column.id} />
-        </DialogContent>
-      </Dialog>
+      <CreateTaskModal
+        columnId={column.id}
+        open={showCreate}
+        onClose={() => setShowCreate(false)}
+      />
     </Stack>
   )
 }
